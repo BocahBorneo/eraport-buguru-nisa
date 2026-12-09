@@ -1,0 +1,22 @@
+{
+  "name": "e-Raport Buguru Nisa",
+  "short_name": "e-Raport",
+  "description": "Nilai, raport, dan portal orang tua untuk guru SD.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E8F0FC",
+  "theme_color": "#0A6EE6",
+  "lang": "id",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Input Nilai", "url": "./index.html#/nilai", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Raport", "url": "./index.html#/raport", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
