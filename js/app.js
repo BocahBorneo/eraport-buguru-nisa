@@ -41,6 +41,7 @@
       '<p class="mt-m"><button class="btn btn-teks btn-sm" data-aksi="darurat">Masuk dengan akses darurat</button></p>' +
       '<div class="login-note">' + Ikon('lock', 'sm') + 'Data siswa dilindungi</div></div></main>';
     delegasi(root(), { ortu: dialogOrtu, darurat: dialogDarurat });
+    if (W.Lebah) W.Lebah.mulai();
     if (!apiOk) { $('#gsi-wadah').innerHTML = ''; return; }
     API.ambil('auth.config', {}, { tanpaToken: true }).then(function (c) { siapkanGoogle(c.google_client_id); }).catch(function (e) { $('#gsi-wadah').innerHTML = ''; $('#login-galat').textContent = e.message; });
   }
@@ -90,6 +91,7 @@
     if (!senyap || !$('.app')) { gambarRangka(); } else { perbaruiPil(); perbaruiBackup(); perbaruiLencana(); }
   }
   function mulai() {
+    if (W.Lebah) W.Lebah.henti();
     var s = Sesi.muat(); if (!s || !s.token) return tampilLogin();
     var kid = ''; try { kid = sessionStorage.getItem('eraport_kelas') || ''; } catch (e) { }
     root().innerHTML = '<div class="app"><aside class="sidebar"><div class="sk" style="height:50px"></div><div class="sk mt-m" style="height:240px"></div></aside><div class="main"><div class="sk" style="height:48px"></div>' + App.rangka(2) + '</div></div>';

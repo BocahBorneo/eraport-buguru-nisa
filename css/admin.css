@@ -89,7 +89,8 @@
 /* impor */
 .langkah{display:flex;gap:6px;background:var(--soft);border-radius:var(--r-p);padding:6px;margin-bottom:18px}
 .langkah div{flex:1;text-align:center;padding:9px 6px;border-radius:var(--r-p);font-weight:800;font-size:13.5px;color:var(--muted)} .langkah div.aktif{background:var(--pri-d);color:#fff} .langkah div.selesai{color:var(--pri-d)}
-.dropzona{border:2px dashed #9DBCEB;border-radius:var(--r-m);background:var(--soft);padding:26px;text-align:center;cursor:pointer} .dropzona:hover,.dropzona.angkat{background:var(--pri-l)}
+.dropzona{display:block;width:100%;box-sizing:border-box;border:2px dashed #9DBCEB;border-radius:var(--r-m);background:var(--soft);padding:34px 26px;text-align:center;cursor:pointer}
+.dropzona .ik.lg{display:block;margin:0 auto} .dropzona:hover,.dropzona.angkat{background:var(--pri-l)}
 .baris-salah td{background:#FFF1F1!important;color:var(--bad);font-weight:700}
 
 /* master */
@@ -164,3 +165,17 @@
 }
 @media (max-width:560px){h1{font-size:22px}.hero h1{font-size:24px}.topbar .cari-in{display:none}.alat-nilai .seg{width:100%;overflow:auto}}
 @media print{body{background:#fff}.sidebar,.topbar,.daftar-siswa,.judul-hal,.no-print{display:none!important}.app{display:block;padding:0}.kertas{box-shadow:none;padding:0;max-width:none}}
+
+/* kontak lain orang tua */
+.kl-baris{display:grid;grid-template-columns:1.2fr .9fr 1.2fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+@media (max-width:560px){.kl-baris{grid-template-columns:1fr 1fr;}.kl-baris .ikon-btn{justify-self:end}}
+
+/* lebah interaktif (halaman login) */
+#lebah{position:fixed;left:0;top:0;width:56px;height:56px;pointer-events:none;z-index:60;will-change:transform;filter:drop-shadow(0 7px 5px rgba(30,70,140,.22))}
+#lebah svg{display:block;overflow:visible}
+#lebah .lb-sayap{transform-box:fill-box;transform-origin:50% 90%;animation:lb-kepak .09s ease-in-out infinite alternate}
+#lebah .lb-s2{animation-delay:-.045s}
+#lebah.lb-ngebut .lb-sayap{animation-duration:.05s}
+#lebah.lb-diam .lb-sayap{animation:none}
+@keyframes lb-kepak{from{transform:rotate(-16deg) scaleY(1)}to{transform:rotate(14deg) scaleY(.72)}}
+@media (prefers-reduced-motion:reduce){#lebah .lb-sayap{animation:none!important}}
